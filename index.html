@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minha Coleção de Filme</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -16,34 +17,60 @@
     <main>
         <section>
         
-            <form action="#" method="post" id="#">
-                <fieldset>
-                    <legend>Cadastro de filme na coleção</legend>
-                     <div>  
-                        <label for="titulo">Titulo do filme</label>   
-                        <input type="text" id="titulo" name="tirulo" required>            
-                    </div>
-                          <div>  
-                        <label for="diretor">Diretor</label>   
-                        <input type="text" id="titulo" name="tirulo" required>            
-                    </div>
-                          <div>  
-                        <label for="ano">Ano</label>   
-                        <input type="text" id="titulo" name="tirulo" required>            
-                    </div>
+            
+<form action="#" method="post" id="form-filme">
 
-                          <div>  
-                        <label for="genero">Genero</label>   
-                        <input type="text" id="titulo" name="tirulo" required>            
-                    </div>
-                          <div>  
-                        <label for="duracao">Duração</label>   
-                        <input type="text" id="titulo" name="tirulo" required>            
-                    </div>
-                          <div>  
-                        <label for="asistido">Assistido</label>   
-                        <input type="text" id="titulo" name="tirulo" required>            
-                    </div>
+    <fieldset>
+        <legend>Cadastro de filme na coleção</legend>
+
+        <div>
+            <label for="titulo">Título do filme</label>
+            <input type="text" id="titulo" name="titulo" required>
+        </div>
+
+        <div>
+            <label for="diretor">Diretor</label>
+            <input type="text" id="diretor" name="diretor" required>
+        </div>
+
+        <div>
+            <label for="ano">Ano de lançamento</label>
+            <input type="number" id="ano" name="ano" min="1888" required>
+        </div>
+
+        <div>
+            <label for="genero">Gênero</label>
+            <select id="genero" name="genero" required>
+                <option value="">Selecione o gênero</option>
+                <option value="Ação">Ação</option>
+                <option value="Comédia">Comédia</option>
+                <option value="Drama">Drama</option>
+                <option value="Terror">Terror</option>
+                <option value="Romance">Romance</option>
+                <option value="Ficção Científica">Ficção Científica</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="duracao">Duração (minutos)</label>
+            <input type="number" id="duracao" name="duracao" min="1" required>
+        </div>
+
+        <div>
+            <label for="assistido">Assistido?</label>
+            <select id="assistido" name="assistido" required>
+                <option value="">Selecione</option>
+                <option value="true">Sim</option>
+                <option value="false">Não</option>
+            </select>
+        </div>
+
+        <button type="submit">Cadastrar filme</button>
+
+    </fieldset>
+
+</form>
+
 
 
 
@@ -56,8 +83,8 @@
          
 
           
-                </fieldset>
-            </form>
+                
+           
         </section>
     </main>
 
