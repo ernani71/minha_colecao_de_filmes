@@ -1,0 +1,1 @@
+const API_URL = "https://6b10f3f81d9340df4e963161.mockapi.io/filmes";
