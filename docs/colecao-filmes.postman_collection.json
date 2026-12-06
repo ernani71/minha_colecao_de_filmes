@@ -1,0 +1,138 @@
+{
+  "info": {
+    "_postman_id": "7bc4bfc1-ffbb-4dea-8520-ddfd683dd6c7",
+    "name": "minha coleção de filme",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58165145",
+    "_collection_link": "https://go.postman.co/collection/58165145-7bc4bfc1-ffbb-4dea-8520-ddfd683dd6c7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "listar filme",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b10f3f81d9340df4e963161.mockapi.io/filmes",
+          "protocol": "https",
+          "host": [
+            "6b10f3f81d9340df4e963161",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "filmes"
+          ]
+        },
+        "description": "**Descrição:** Esta requisição permite consultar e listar todos os filmes cadastrados na API Minha Coleção de Filmes.\n\n**Método HTTP:** GET\n\n**Resultado esperado:** Retornar uma lista com todos os filmes cadastrados. Caso não existam filmes, retornar uma lista vazia.\n\n**Código de resposta:** 200 Created."
+      },
+      "response": []
+    },
+    {
+      "name": "cadastrar filme",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"titulo\": \"interestelar\",\r\n\"diretor\": \"Christopher Nolan\",\r\n\"ano\": 2014,\r\n\"genero\": \"ficção cientifíca\",\r\n\"duracao\": 169,\r\n\"assistido\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b10f3f81d9340df4e963161.mockapi.io/filmes",
+          "protocol": "https",
+          "host": [
+            "6b10f3f81d9340df4e963161",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "filmes"
+          ]
+        },
+        "description": "**Descrição:** Esta requisição permite cadastrar um novo filme na API Minha Coleção de Filmes.\n\n**Método HTTP:** POST\n\n**Endpoint:** /filmes\n\n**Corpo da requisição:** JSON contendo título, diretor, ano, gênero, duração e situação de assistido.\n\n**Resultado esperado:** Cadastrar um novo filme e retornar seus dados com um ID gerado automaticamente.\n\n**Código de resposta:** 201 Created."
+      },
+      "response": []
+    },
+    {
+      "name": "buscar-filme-por-ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b10f3f81d9340df4e963161.mockapi.io/filmes/1",
+          "protocol": "https",
+          "host": [
+            "6b10f3f81d9340df4e963161",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "filmes",
+            "1"
+          ]
+        },
+        "description": "**Descrição:** Esta requisição permite consultar um filme específico cadastrado na API Minha Coleção de Filmes por meio do seu ID.\n\n**Método HTTP:** GET\n\n**Endpoint:** /filmes/:id\n\n**Parâmetro:** ID do filme que será consultado.\n\n**Corpo da requisição:** Não necessita.\n\n**Resultado esperado:** Retornar os dados do filme correspondente ao ID informado.\n\n**Código de resposta:** 200 OK.\n\n**Código de erro:** 404 Not Found, caso o filme não seja encontrado."
+      },
+      "response": []
+    },
+    {
+      "name": "atualizar-filme",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"titulo\": \"interestelar\",\r\n\"diretor\": \"Christopher Nolan\",\r\n\"ano\": 2014,\r\n\"genero\": \"Ficção científica\",\r\n\"duracao\": 169,\r\n\"assistido\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b10f3f81d9340df4e963161.mockapi.io/filmes/1",
+          "protocol": "https",
+          "host": [
+            "6b10f3f81d9340df4e963161",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "filmes",
+            "1"
+          ]
+        },
+        "description": "**Descrição:** Esta requisição permite atualizar os dados de um filme cadastrado na API Minha Coleção de Filmes por meio do seu ID.\n\n**Método HTTP:** PUT\n\n**Endpoint:** /filmes/:id\n\n**Parâmetro:** ID do filme que será atualizado.\n\n**Corpo da requisição:** JSON contendo título, diretor, ano, gênero, duração e situação de assistido.\n\n**Resultado esperado:** Atualizar os dados do filme e retornar o registro atualizado.\n\n**Código de resposta:** 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "excluir-filme",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6b10f3f81d9340df4e963161.mockapi.io/filmes/1",
+          "protocol": "https",
+          "host": [
+            "6b10f3f81d9340df4e963161",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "filmes",
+            "1"
+          ]
+        },
+        "description": "**Descrição:** Esta requisição permite excluir um filme cadastrado na API Minha Coleção de Filmes por meio do seu ID.\n\n**Método HTTP:** DELETE\n\n**Endpoint:** /filmes/:id\n\n**Parâmetro:** ID do filme que será excluído.\n\n**Corpo da requisição:** Não necessita.\n\n**Resultado esperado:** Remover o filme correspondente ao ID informado da lista de filmes cadastrados.\n\n**Código de resposta:** 200 OK."
+      },
+      "response": []
+    }
+  ]
+}
