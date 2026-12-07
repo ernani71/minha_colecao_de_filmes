@@ -19,9 +19,21 @@ async function listarFilmes() {
         if(filmes.length === 0){
             listaFilmes.textContent ="Sua coleção está vazia. Cadastre seu primeiro filme!"
             return;
-
-
         }
+        listaFilmes.innerHTML = "";
+        
+        filmes.forEach(function(filme) {
+
+            const item = document.createElement("div");
+            
+            //item.textContent = filme.titulo; /////>substituido
+            //substituto--V
+            item.textContent = `${filme.titulo} - ${filme.diretor} - ${filme.ano} - ${filme.genero} - ${filme.duracao} minutos - ${filme.assistido ? "Assistido" : "Não assistido"}`;
+        
+            listaFilmes.appendChild(item);
+        
+        });
+        
 
     } catch (erro) {
 
