@@ -45,3 +45,18 @@ async function listarFilmes() {
 
 // Executar a função
 listarFilmes();
+
+// captura o envio do formuláio
+//formulario.addEventListener("submit", function(event){
+
+   // evento.preventDefault();
+   // console.log("Formulário enviado");
+//});
+// Capturar o envio do formulário
+formulario.addEventListener("submit", function(evento) {
+
+    evento.preventDefault();
+
+    console.log("Formulário enviado!");
+
+});
