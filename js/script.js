@@ -14,6 +14,14 @@ async function listarFilmes() {
         const filmes = await resposta.json();
 
         console.log("Filmes cadastrados:", filmes);
+        const listaFilmes=document.getElementById("lista-filmes");
+
+        if(filmes.length === 0){
+            listaFilmes.textContent ="Sua coleção está vazia. Cadastre seu primeiro filme!"
+            return;
+
+
+        }
 
     } catch (erro) {
 
