@@ -1,5 +1,7 @@
 const API_URL = "https://6b10f3f81d9340df4e963161.mockapi.io/filmes";
 
+const formulario = document.getElementById("form-filme")
+
 console.log("Conexão com a API configurada!");
 console.log(API_URL);
 
@@ -53,10 +55,51 @@ listarFilmes();
    // console.log("Formulário enviado");
 //});
 // Capturar o envio do formulário
-formulario.addEventListener("submit", function(evento) {
+formulario.addEventListener("submit", async function(evento) {
 
     evento.preventDefault();
 
     console.log("Formulário enviado!");
+    
+    const titulo = document.getElementById("titulo").value;
+    const diretor = document.getElementById("diretor").value;
+    const ano = Number(document.getElementById("ano").value);
+    const genero = document.getElementById("genero").value;
+    const duracao = Number(document.getElementById("duracao").value);
+    const assistido = document.getElementById("assistido").value;
+
+    console.log(titulo, diretor, ano, genero, duracao, assistido);
+
+    const novoFilme ={
+        titulo: titulo,
+        diretor: diretor,
+        ano: ano,
+        genero: genero,
+        duracao: duracao,
+        assistido: assistido,
+    };
+    console.log("Novo filme", novoFilme);
+
+    try {
+
+    const resposta = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(novoFilme)
+    });
+
+    if (!resposta.ok) {
+        throw new Error("Erro ao cadastrar filme");
+    }
+
+    console.log("Filme cadastrado com sucesso!");
+
+} catch (erro) {
+
+    console.error("Erro ao cadastrar filme:", erro);
+
+}
 
 });
