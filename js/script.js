@@ -92,13 +92,18 @@ formulario.addEventListener("submit", async function(evento) {
 
     if (!resposta.ok) {
         throw new Error("Erro ao cadastrar filme");
+        //formulario.reset();
     }
 
     console.log("Filme cadastrado com sucesso!");
+    formulario.reset();
+    listarFilmes();
+
 
 } catch (erro) {
 
     console.error("Erro ao cadastrar filme:", erro);
+    
 
 }
 
