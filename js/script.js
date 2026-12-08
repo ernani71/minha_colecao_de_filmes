@@ -1,6 +1,7 @@
 const API_URL = "https://6b10f3f81d9340df4e963161.mockapi.io/filmes";
 
 const formulario = document.getElementById("form-filme")
+let filmeEditandoId = null;
 
 console.log("Conexão com a API configurada!");
 console.log(API_URL);
@@ -31,8 +32,26 @@ async function listarFilmes() {
             //item.textContent = filme.titulo; /////>substituido
             //substituto--V
             item.textContent = `${filme.titulo} - ${filme.diretor} - ${filme.ano} - ${filme.genero} - ${filme.duracao} minutos - ${filme.assistido ? "Assistido" : "Não assistido"}`;
-        
+            
+            // Criar botão de edição
+            const botaoEditar = document.createElement("button");
+            botaoEditar.type = "button";
+            botaoEditar.textContent = "Editar";
+            botaoEditar.addEventListener("click", function() {
+            filmeEditandoId = filme.id;
+            console.log("ID do filme em edição:", filmeEditandoId);
+            document.getElementById("titulo").value = filme.titulo;
+            document.getElementById("diretor").value = filme.diretor;
+            document.getElementById("ano").value = filme.ano;
+            document.getElementById("genero").value = filme.genero;
+            document.getElementById("duracao").value = filme.duracao;
+            document.getElementById("assistido").value = String(filme.assistido);
+        });
+            item.appendChild(botaoEditar);
+            
             listaFilmes.appendChild(item);
+            
+           
         
         });
         
