@@ -1,7 +1,8 @@
 const API_URL = "https://6b10f3f81d9340df4e963161.mockapi.io/filmes";
 
-const formulario = document.getElementById("form-filme")
+const formulario = document.getElementById("form-filme");
 let filmeEditandoId = null;
+const botaoSalvar = formulario.querySelector('button[type="submit"]');
 
 console.log("Conexão com a API configurada!");
 console.log(API_URL);
@@ -10,17 +11,9 @@ console.log(API_URL);
 // Buscar todos os filmes na API
 async function listarFilmes() {
 
+    
     try {
-        let url = API_URL;
-        let metodo = "POST";
-
-        if (filmeEditandoId !== null) {
-        url = `${API_URL}/${filmeEditandoId}`;
-        metodo = "PUT";
-        }
-
-        const resposta = await fetch(url, {
-            method: metodo,
+        const resposta = await fetch(API_URL);
 
         const filmes = await resposta.json();
 
@@ -42,11 +35,13 @@ async function listarFilmes() {
             item.textContent = `${filme.titulo} - ${filme.diretor} - ${filme.ano} - ${filme.genero} - ${filme.duracao} minutos - ${filme.assistido ? "Assistido" : "Não assistido"}`;
             
             // Criar botão de edição
+
             const botaoEditar = document.createElement("button");
             botaoEditar.type = "button";
             botaoEditar.textContent = "Editar";
             botaoEditar.addEventListener("click", function() {
             filmeEditandoId = filme.id;
+            botaoSalvar.textContent = "Salvar alterações";
             console.log("ID do filme em edição:", filmeEditandoId);
             document.getElementById("titulo").value = filme.titulo;
             document.getElementById("diretor").value = filme.diretor;
@@ -93,7 +88,7 @@ formulario.addEventListener("submit", async function(evento) {
     const ano = Number(document.getElementById("ano").value);
     const genero = document.getElementById("genero").value;
     const duracao = Number(document.getElementById("duracao").value);
-    const assistido = document.getElementById("assistido").value;
+    const assistido = document.getElementById("assistido").value === "true";
 
     console.log(titulo, diretor, ano, genero, duracao, assistido);
 
@@ -107,10 +102,18 @@ formulario.addEventListener("submit", async function(evento) {
     };
     console.log("Novo filme", novoFilme);
 
-    try {
+try {
 
-    const resposta = await fetch(API_URL, {
-        method: "POST",
+    let url = API_URL;
+    let metodo = "POST";
+
+    if (filmeEditandoId !== null) {
+        url = `${API_URL}/${filmeEditandoId}`;
+        metodo = "PUT";
+    }
+
+    const resposta = await fetch(url, {
+        method: metodo,
         headers: {
             "Content-Type": "application/json"
         },
@@ -118,30 +121,26 @@ formulario.addEventListener("submit", async function(evento) {
     });
 
     if (!resposta.ok) {
-        throw new Error("Erro ao cadastrar filme");
-        //formulario.reset();
+        throw new Error("Erro ao salvar filme");
     }
 
-    // substituido 
-    // console.log("Filme cadastrado com sucesso!");
-   //por esse --v
     if (metodo === "PUT") {
-    console.log("Filme atualizado com sucesso!");
+        console.log("Filme atualizado com sucesso!");
     } else {
-    console.log("Filme cadastrado com sucesso!");
+        console.log("Filme cadastrado com sucesso!");
     }
 
     filmeEditandoId = null;
+
     botaoSalvar.textContent = "Cadastrar filme";
+
     formulario.reset();
+
     listarFilmes();
 
+} catch (erro) {
 
-}
- catch (erro) {
-
-    console.error("Erro ao cadastrar filme:", erro);
-    
+    console.error("Erro ao salvar filme:", erro);
 
 }
 
