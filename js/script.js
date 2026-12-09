@@ -11,8 +11,16 @@ console.log(API_URL);
 async function listarFilmes() {
 
     try {
+        let url = API_URL;
+        let metodo = "POST";
 
-        const resposta = await fetch(API_URL);
+        if (filmeEditandoId !== null) {
+        url = `${API_URL}/${filmeEditandoId}`;
+        metodo = "PUT";
+        }
+
+        const resposta = await fetch(url, {
+            method: metodo,
 
         const filmes = await resposta.json();
 
@@ -114,12 +122,23 @@ formulario.addEventListener("submit", async function(evento) {
         //formulario.reset();
     }
 
+    // substituido 
+    // console.log("Filme cadastrado com sucesso!");
+   //por esse --v
+    if (metodo === "PUT") {
+    console.log("Filme atualizado com sucesso!");
+    } else {
     console.log("Filme cadastrado com sucesso!");
+    }
+
+    filmeEditandoId = null;
+    botaoSalvar.textContent = "Cadastrar filme";
     formulario.reset();
     listarFilmes();
 
 
-} catch (erro) {
+}
+ catch (erro) {
 
     console.error("Erro ao cadastrar filme:", erro);
     
