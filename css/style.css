@@ -166,12 +166,66 @@ form button[type="submit"] {
 
 /* RODAPÉ */
 footer {
-    background-color: #1e293b;
+    background-color: #0f172a;
     color: #94a3b8;
+    padding: 40px 20px 20px;
+    margin-top: 40px;
+    border-top: 2px solid #fbbf24;
+}
+
+/* ORGANIZAÇÃO DAS COLUNAS */
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* TÍTULOS DO RODAPÉ */
+.footer-coluna h3 {
+    color: #fbbf24;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* TEXTOS */
+.footer-coluna p {
+    font-size: 14px;
+}
+
+/* LINKS */
+.footer-coluna a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 8px;
+    transition: 0.3s;
+}
+
+/* EFEITO NOS LINKS */
+.footer-coluna a:hover {
+    color: #fbbf24;
+    text-decoration: underline;
+}
+
+/* PARTE INFERIOR */
+.footer-final {
     text-align: center;
-    padding: 20px;
+    border-top: 1px solid #334155;
     margin-top: 30px;
-    border-top: 2px solid #334155;
+    padding-top: 20px;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE DO RODAPÉ */
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
 }
 
 /* RESPONSIVIDADE */
