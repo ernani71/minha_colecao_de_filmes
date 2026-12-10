@@ -137,8 +137,8 @@ Para executar o projeto em um computador:
 
 ## 10. Links do projeto
 
-- **Repositório GitHub:** [Adicionar o link do repositório.]
-- **API MockAPI:** [Adicionar o link da API.]
+- **Repositório GitHub:** https://github.com/ernani71/minha_colecao_de_filmes.git
+- **API MockAPI:**  https://6b10f3f81d9340df4e963161.mockapi.io/filmes
 
 ---
 

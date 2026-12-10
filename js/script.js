@@ -51,6 +51,11 @@ async function listarFilmes() {
             document.getElementById("assistido").value = String(filme.assistido);
         });
             item.appendChild(botaoEditar);
+            // Criar botão de exclusão
+            const botaoExcluir = document.createElement("button");
+            botaoExcluir.type = "button";
+            botaoExcluir.textContent = "Excluir";
+            item.appendChild(botaoExcluir);
             
             listaFilmes.appendChild(item);
             
