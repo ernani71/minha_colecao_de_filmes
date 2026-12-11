@@ -26,11 +26,8 @@
 
     <main>
         <section>
-        
-            
-<form action="#" method="post" id="form-filme">
-
-    <fieldset>
+        <form action="#" method="post" id="form-filme">
+        <fieldset>
         <legend>Cadastro de filme na coleção</legend>
 
         <div>
@@ -81,11 +78,22 @@
 
     </form>
 </section>
-    <section>
-        <h2>Filmes cadastrados</h2>
-        <div id="lista-filmes"></div>
+<section>
+    <h2>Filmes cadastrados</h2>
 
-    </section>
+    <div class="pesquisa-container">
+        <input type="search"
+               id="pesquisa-filme"
+               placeholder="Digite o título do filme..."
+               aria-label="Pesquisar filme pelo título">
+
+        <button type="button" id="btn-pesquisar">
+            Pesquisar
+        </button>
+    </div>
+
+    <div id="lista-filmes"></div>
+</section>
     </main>
 
     <footer id="sobre">

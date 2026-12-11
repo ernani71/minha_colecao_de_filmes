@@ -1,152 +1,216 @@
+
 const API_URL = "https://6b10f3f81d9340df4e963161.mockapi.io/filmes";
 
+// ELEMENTOS DO HTML
 const formulario = document.getElementById("form-filme");
-let filmeEditandoId = null;
 const botaoSalvar = formulario.querySelector('button[type="submit"]');
+const listaFilmes = document.getElementById("lista-filmes");
+const campoPesquisa = document.getElementById("pesquisa-filme");
+const botaoPesquisar = document.getElementById("btn-pesquisar");
 
-console.log("Conexão com a API configurada!");
-console.log(API_URL);
+let filmeEditandoId = null;
 
-
-// Buscar todos os filmes na API
-async function listarFilmes() {
-
-    
+// LISTAR E PESQUISAR FILMES - GET
+async function listarFilmes(pesquisa = campoPesquisa.value) {
     try {
         const resposta = await fetch(API_URL);
 
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar filmes");
+        }
+
         const filmes = await resposta.json();
 
-        console.log("Filmes cadastrados:", filmes);
-        const listaFilmes=document.getElementById("lista-filmes");
+        // Filtrar filmes pelo título
+        const filmesFiltrados = filmes.filter(function(filme) {
+            return filme.titulo.toLowerCase()
+                .includes(pesquisa.toLowerCase().trim());
+        });
 
-        if(filmes.length === 0){
-            listaFilmes.textContent ="Sua coleção está vazia. Cadastre seu primeiro filme!"
+        listaFilmes.innerHTML = "";
+
+        if (filmesFiltrados.length === 0) {
+            listaFilmes.textContent = "Nenhum filme encontrado!";
             return;
         }
-        listaFilmes.innerHTML = "";
-        
-        filmes.forEach(function(filme) {
+
+        filmesFiltrados.forEach(function(filme) {
 
             const item = document.createElement("div");
-            
-            //item.textContent = filme.titulo; /////>substituido
-            //substituto--V
-            item.textContent = `${filme.titulo} - ${filme.diretor} - ${filme.ano} - ${filme.genero} - ${filme.duracao} minutos - ${filme.assistido ? "Assistido" : "Não assistido"}`;
-            
-            // Criar botão de edição
 
+            item.textContent = `${filme.titulo} - ${filme.diretor} - ${filme.ano} - ${filme.genero} - ${filme.duracao} minutos - ${filme.assistido ? "Assistido" : "Não assistido"}`;
+
+            // BOTÃO EDITAR
             const botaoEditar = document.createElement("button");
             botaoEditar.type = "button";
             botaoEditar.textContent = "Editar";
+
             botaoEditar.addEventListener("click", function() {
-            filmeEditandoId = filme.id;
-            botaoSalvar.textContent = "Salvar alterações";
-            console.log("ID do filme em edição:", filmeEditandoId);
-            document.getElementById("titulo").value = filme.titulo;
-            document.getElementById("diretor").value = filme.diretor;
-            document.getElementById("ano").value = filme.ano;
-            document.getElementById("genero").value = filme.genero;
-            document.getElementById("duracao").value = filme.duracao;
-            document.getElementById("assistido").value = String(filme.assistido);
-        });
+                editarFilme(filme);
+            });
+
             item.appendChild(botaoEditar);
-            // Criar botão de exclusão
+
+            // BOTÃO EXCLUIR
             const botaoExcluir = document.createElement("button");
             botaoExcluir.type = "button";
             botaoExcluir.textContent = "Excluir";
+
+            botaoExcluir.addEventListener("click", function() {
+                excluirFilme(filme.id);
+            });
+
             item.appendChild(botaoExcluir);
-            
+
             listaFilmes.appendChild(item);
-            
-           
-        
         });
-        
 
     } catch (erro) {
-
         console.error("Erro ao buscar filmes:", erro);
-
+        listaFilmes.textContent = "Erro ao carregar os filmes.";
     }
-
 }
 
-// Executar a função
-listarFilmes();
-
-// captura o envio do formuláio
-//formulario.addEventListener("submit", function(event){
-
-   // evento.preventDefault();
-   // console.log("Formulário enviado");
-//});
-// Capturar o envio do formulário
+// CADASTRAR E ATUALIZAR FILMES - POST E PUT
 formulario.addEventListener("submit", async function(evento) {
 
     evento.preventDefault();
 
-    console.log("Formulário enviado!");
-    
-    const titulo = document.getElementById("titulo").value;
-    const diretor = document.getElementById("diretor").value;
-    const ano = Number(document.getElementById("ano").value);
-    const genero = document.getElementById("genero").value;
-    const duracao = Number(document.getElementById("duracao").value);
-    const assistido = document.getElementById("assistido").value === "true";
-
-    console.log(titulo, diretor, ano, genero, duracao, assistido);
-
-    const novoFilme ={
-        titulo: titulo,
-        diretor: diretor,
-        ano: ano,
-        genero: genero,
-        duracao: duracao,
-        assistido: assistido,
+    const novoFilme = {
+        titulo: document.getElementById("titulo").value.trim(),
+        diretor: document.getElementById("diretor").value.trim(),
+        ano: Number(document.getElementById("ano").value),
+        genero: document.getElementById("genero").value,
+        duracao: Number(document.getElementById("duracao").value),
+        assistido: document.getElementById("assistido").value === "true"
     };
-    console.log("Novo filme", novoFilme);
 
-try {
-
-    let url = API_URL;
-    let metodo = "POST";
-
-    if (filmeEditandoId !== null) {
-        url = `${API_URL}/${filmeEditandoId}`;
-        metodo = "PUT";
+    if (!novoFilme.titulo || !novoFilme.diretor) {
+        alert("Preencha corretamente o título e o diretor.");
+        return;
     }
 
-    const resposta = await fetch(url, {
-        method: metodo,
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(novoFilme)
+    try {
+        let url = API_URL;
+        let metodo = "POST";
+
+        if (filmeEditandoId !== null) {
+            url = `${API_URL}/${filmeEditandoId}`;
+            metodo = "PUT";
+        }
+
+        const resposta = await fetch(url, {
+            method: metodo,
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(novoFilme)
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao salvar filme");
+        }
+
+        if (metodo === "PUT") {
+            alert("Filme atualizado com sucesso!");
+        } else {
+            alert("Filme cadastrado com sucesso!");
+        }
+
+        limparFormulario();
+
+        campoPesquisa.value = "";
+        listarFilmes();
+
+    } catch (erro) {
+        console.error("Erro ao salvar filme:", erro);
+        alert("Não foi possível salvar o filme.");
+    }
+});
+
+// EDITAR FILME
+function editarFilme(filme) {
+
+    filmeEditandoId = filme.id;
+
+    document.getElementById("titulo").value = filme.titulo;
+    document.getElementById("diretor").value = filme.diretor;
+    document.getElementById("ano").value = filme.ano;
+    document.getElementById("genero").value = filme.genero;
+    document.getElementById("duracao").value = filme.duracao;
+    document.getElementById("assistido").value = String(filme.assistido);
+
+    botaoSalvar.textContent = "Salvar alterações";
+
+    formulario.scrollIntoView({
+        behavior: "smooth"
     });
+}
 
-    if (!resposta.ok) {
-        throw new Error("Erro ao salvar filme");
+// EXCLUIR FILME - DELETE
+async function excluirFilme(id) {
+
+    const confirmar = confirm("Deseja realmente excluir este filme?");
+
+    if (!confirmar) {
+        return;
     }
 
-    if (metodo === "PUT") {
-        console.log("Filme atualizado com sucesso!");
-    } else {
-        console.log("Filme cadastrado com sucesso!");
+    try {
+        const resposta = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir filme");
+        }
+
+        if (filmeEditandoId === id) {
+            limparFormulario();
+        }
+
+        alert("Filme excluído com sucesso!");
+
+        listarFilmes();
+
+    } catch (erro) {
+        console.error("Erro ao excluir filme:", erro);
+        alert("Não foi possível excluir o filme.");
     }
+}
+
+// PESQUISAR FILMES
+botaoPesquisar.addEventListener("click", function() {
+
+    listarFilmes(campoPesquisa.value);
+});
+
+// PESQUISAR PRESSIONANDO ENTER
+campoPesquisa.addEventListener("keydown", function(evento) {
+
+    if (evento.key === "Enter") {
+        evento.preventDefault();
+        listarFilmes(campoPesquisa.value);
+    }
+});
+
+// RESTAURAR A LISTA AO LIMPAR A PESQUISA
+campoPesquisa.addEventListener("input", function() {
+
+    if (campoPesquisa.value.trim() === "") {
+        listarFilmes("");
+    }
+});
+
+// LIMPAR FORMULÁRIO
+function limparFormulario() {
+
+    formulario.reset();
 
     filmeEditandoId = null;
 
     botaoSalvar.textContent = "Cadastrar filme";
-
-    formulario.reset();
-
-    listarFilmes();
-
-} catch (erro) {
-
-    console.error("Erro ao salvar filme:", erro);
-
 }
 
-});
+// INICIAR O SISTEMA
+listarFilmes();
